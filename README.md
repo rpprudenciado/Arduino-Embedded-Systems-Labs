@@ -19,6 +19,7 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
 | :--- | :--- | :--- | :--- |
 | **01** | `labs/01-morse-sos/SOS_PRUDENCIADO` | Timed digital output (`SOS` Morse pulses) | `D2` -> LED (`220Ω` resistor) |
 | **02** | `labs/02-pwm-led-dimmer/LED-DIMMER_PRUDENCIADO` | Analog potentiometer read -> PWM LED brightness | `A0` (Pot), `D6` (PWM LED) |
+| **03** | `labs/03-photoresistor-sensor/PHOTORESISTOR_PRUDENCIADO` | Photoresistor (LDR) voltage divider + 3-tier threshold LEDs | `A5` (LDR + `10kΩ`), `D12`, `D8` |
 
 ## Hardware Safety Notes
 - Always place current-limiting resistors (e.g., `220Ω`) in series with LEDs and a `10kΩ` pull-down/voltage-divider resistor with the LDR.
@@ -30,6 +31,8 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
 ### Hardware Top-View Captures
 - **Lab 02 — PWM LED Dimmer**
   ![PWM LED Dimmer Circuit](assets/02-pwm-led-dimmer.jpg)
+- **Lab 03 — Photoresistor Light Sensor**
+  ![Photoresistor Sensor Circuit](assets/03-photoresistor-sensor.jpg)
 
 *(Note: Raw `.mp4` demonstration recordings are prepared separately for GitHub Release attachment to keep the repository lightweight.)*
 
