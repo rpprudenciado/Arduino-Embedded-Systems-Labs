@@ -32,19 +32,35 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
 - Never drive a DC motor directly from Arduino GPIO pins; route power and direction signals through a motor driver (`L293D`) with a shared common `GND`.
 - Verify the I2C LCD backpack address (commonly `0x27` / decimal `39` or `0x3F`) using `IC2ADDRSCANNER` before uploading display sketches.
 
-## Lab Demo Media
+## Lab Breakdown & Media
 
-### Hardware Top-View Captures
-- **Lab 02 — PWM LED Dimmer**
-  ![PWM LED Dimmer Circuit](assets/02-pwm-led-dimmer.jpg)
-- **Lab 03 — Photoresistor Light Sensor**
-  ![Photoresistor Sensor Circuit](assets/03-photoresistor-sensor.jpg)
-- **Lab 05 — DHT11 Temperature & Humidity LCD**
-  ![DHT11 Temperature and Humidity LCD](assets/05-dht11-temp-humidity-lcd.jpg)
-- **Lab 06 — DC Motor + Potentiometer Control**
-  ![DC Motor Potentiometer Circuit](assets/06-dc-motor-potentiometer.jpg)
+### Lab 01 — Morse Code SOS Signal (`SOS_PRUDENCIADO.ino`)
+Transmits a continuous international `SOS` distress pattern on pin `D2` using `100 ms` dot pulses (`S`), `1000 ms` dash pulses (`O`), and a `2000 ms` pause between cycles.
 
-*(Note: Raw `.mp4` demonstration recordings are prepared separately for GitHub Release attachment to keep the repository lightweight.)*
+### Lab 02 — PWM LED Dimmer (`LED-DIMMER_PRUDENCIADO.ino`)
+Reads a `0–1023` analog value from a potentiometer on `A0`, logs telemetry at `9600` baud, and scales the input (`potVal / 4`) into a `0–255` PWM brightness level on pin `D6`.
+
+![PWM LED Dimmer Circuit](assets/02-pwm-led-dimmer.jpg)
+
+### Lab 03 — Photoresistor (LDR) Light Sensor (`PHOTORESISTOR_PRUDENCIADO.ino`)
+Monitors ambient brightness through a voltage-divided LDR on `A5`, reports bright/average/dark states over Serial every `1000 ms`, and switches two indicator LEDs on `D12` and `D8`.
+
+![Photoresistor Sensor Circuit](assets/03-photoresistor-sensor.jpg)
+
+### Lab 04 — I2C Bus Scanner & 16x2 LCD (`IC2ADDRSCANNER.ino`, `I2CLCD_PRUDENCIADO.ino`)
+Scans 7-bit I2C addresses (`0x01`–`0x7E`) over `A4`/`A5` (`SDA`/`SCL`) to confirm device wiring, then drives a 16x2 `LiquidCrystal_I2C` display at `0x27` (decimal `39`).
+
+### Lab 05 — DHT11 Temperature & Humidity LCD (`DHT11LCD_PRUDENCIADO.ino`, `LCDTEMPHUM_PRUDENCIADO.ino`)
+Captures live Celsius temperature and relative humidity from a DHT11 sensor (`D2` / `D12`), filters invalid sensor reads (`253`/`254`), tracks session min/max temperatures with custom 5x8 LCD arrow glyphs, and outputs to a 16x2 I2C LCD + Serial Monitor.
+
+![DHT11 Temperature and Humidity LCD](assets/05-dht11-temp-humidity-lcd.jpg)
+
+### Lab 06 — DC Motor Direction & PWM Speed Control (`DCMOTOR_PRUDENCIADO.ino`, `DCMOTORPOT_PRUDENCIADO.ino`)
+Cycles a DC motor between Clockwise (`5000 ms`), Stop (`1000 ms`), and Counterclockwise (`5000 ms`) states on `D12`/`D8`, and regulates variable speed (`0–255` PWM on `D3` with `D4` `LOW`) from an `A0` potentiometer through an `L293D` motor driver.
+
+![DC Motor Potentiometer Circuit](assets/06-dc-motor-potentiometer.jpg)
+
+*(Note: Raw `.mp4` demonstration recordings are stored separately for GitHub Release attachment to keep the repository lightweight.)*
 
 ## Getting Started
 
