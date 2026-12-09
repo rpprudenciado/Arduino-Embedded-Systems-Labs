@@ -1,0 +1,20 @@
+# Credentials & Environment Variables
+.env
+.env.local
+*.pem
+*.key
+credentials.json
+
+# Build Outputs & Arduino Artifacts
+build/
+dist/
+*.hex
+*.elf
+*.bin
+*.eep
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
