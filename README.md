@@ -18,6 +18,7 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
 | Lab | Sketch Folder | Focus & Peripherals | Key Pins / Bus |
 | :--- | :--- | :--- | :--- |
 | **01** | `labs/01-morse-sos/SOS_PRUDENCIADO` | Timed digital output (`SOS` Morse pulses) | `D2` -> LED (`220Ω` resistor) |
+| **02** | `labs/02-pwm-led-dimmer/LED-DIMMER_PRUDENCIADO` | Analog potentiometer read -> PWM LED brightness | `A0` (Pot), `D6` (PWM LED) |
 
 ## Hardware Safety Notes
 - Always place current-limiting resistors (e.g., `220Ω`) in series with LEDs and a `10kΩ` pull-down/voltage-divider resistor with the LDR.
@@ -27,7 +28,8 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
 ## Lab Demo Media
 
 ### Hardware Top-View Captures
-*(Circuit captures added alongside each hardware lab.)*
+- **Lab 02 — PWM LED Dimmer**
+  ![PWM LED Dimmer Circuit](assets/02-pwm-led-dimmer.jpg)
 
 *(Note: Raw `.mp4` demonstration recordings are prepared separately for GitHub Release attachment to keep the repository lightweight.)*
 
