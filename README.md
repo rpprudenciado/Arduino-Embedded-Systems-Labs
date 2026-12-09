@@ -22,6 +22,8 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
 | **03** | `labs/03-photoresistor-sensor/PHOTORESISTOR_PRUDENCIADO` | Photoresistor (LDR) voltage divider + 3-tier threshold LEDs | `A5` (LDR + `10kΩ`), `D12`, `D8` |
 | **04** | `labs/04-i2c-scanner-and-lcd/IC2ADDRSCANNER` | 7-bit I2C bus address scanner (`0x01`–`0x7E`) | `A4` (`SDA`), `A5` (`SCL`) |
 | **04** | `labs/04-i2c-scanner-and-lcd/I2CLCD_PRUDENCIADO` | 16x2 I2C LCD initialization & formatted display | `I2C 0x27` (`SDA`/`SCL`) |
+| **05** | `labs/05-dht11-temp-humidity-lcd/DHT11LCD_PRUDENCIADO` | Live DHT11 temperature & humidity on 16x2 I2C LCD | `D2` (`DHT11`), `I2C 0x27` |
+| **05** | `labs/05-dht11-temp-humidity-lcd/LCDTEMPHUM_PRUDENCIADO` | DHT11 live telemetry + min/max tracking & custom LCD arrows | `D12` (`DHT11`), `I2C 0x27` |
 
 ## Hardware Safety Notes
 - Always place current-limiting resistors (e.g., `220Ω`) in series with LEDs and a `10kΩ` pull-down/voltage-divider resistor with the LDR.
@@ -35,6 +37,8 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
   ![PWM LED Dimmer Circuit](assets/02-pwm-led-dimmer.jpg)
 - **Lab 03 — Photoresistor Light Sensor**
   ![Photoresistor Sensor Circuit](assets/03-photoresistor-sensor.jpg)
+- **Lab 05 — DHT11 Temperature & Humidity LCD**
+  ![DHT11 Temperature and Humidity LCD](assets/05-dht11-temp-humidity-lcd.jpg)
 
 *(Note: Raw `.mp4` demonstration recordings are prepared separately for GitHub Release attachment to keep the repository lightweight.)*
 
