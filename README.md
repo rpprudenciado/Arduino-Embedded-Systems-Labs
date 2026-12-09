@@ -24,6 +24,8 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
 | **04** | `labs/04-i2c-scanner-and-lcd/I2CLCD_PRUDENCIADO` | 16x2 I2C LCD initialization & formatted display | `I2C 0x27` (`SDA`/`SCL`) |
 | **05** | `labs/05-dht11-temp-humidity-lcd/DHT11LCD_PRUDENCIADO` | Live DHT11 temperature & humidity on 16x2 I2C LCD | `D2` (`DHT11`), `I2C 0x27` |
 | **05** | `labs/05-dht11-temp-humidity-lcd/LCDTEMPHUM_PRUDENCIADO` | DHT11 live telemetry + min/max tracking & custom LCD arrows | `D12` (`DHT11`), `I2C 0x27` |
+| **06** | `labs/06-dc-motor-control/DCMOTOR_PRUDENCIADO` | Bidirectional DC motor rotation (CW / Stop / CCW) | `D12`, `D8` (Motor Driver) |
+| **06** | `labs/06-dc-motor-control/DCMOTORPOT_PRUDENCIADO` | Potentiometer-mapped (`0–1023` -> `0–255`) PWM motor speed via `L293D` | `A0` (Pot), `D3` (PWM), `D4` (`L293D`) |
 
 ## Hardware Safety Notes
 - Always place current-limiting resistors (e.g., `220Ω`) in series with LEDs and a `10kΩ` pull-down/voltage-divider resistor with the LDR.
@@ -39,6 +41,8 @@ This repository compiles hands-on embedded systems firmware labs built in **Ardu
   ![Photoresistor Sensor Circuit](assets/03-photoresistor-sensor.jpg)
 - **Lab 05 — DHT11 Temperature & Humidity LCD**
   ![DHT11 Temperature and Humidity LCD](assets/05-dht11-temp-humidity-lcd.jpg)
+- **Lab 06 — DC Motor + Potentiometer Control**
+  ![DC Motor Potentiometer Circuit](assets/06-dc-motor-potentiometer.jpg)
 
 *(Note: Raw `.mp4` demonstration recordings are prepared separately for GitHub Release attachment to keep the repository lightweight.)*
 
